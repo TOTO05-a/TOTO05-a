@@ -29,8 +29,8 @@ En equipo fui Scrum Master y desarrollador de **FoodieRank**, ranking y reseñas
 
 <!-- live:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/commits-dark.svg?v=20261208">
-  <img src="assets/commits-light.svg?v=20261208" width="100%" alt="La palabra ANTONIO escrita con estrellas sobre el mapa de contribuciones">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/commits-dark.svg?v=20261209">
+  <img src="assets/commits-light.svg?v=20261209" width="100%" alt="La palabra ANTONIO escrita con estrellas sobre el mapa de contribuciones">
 </picture>
 
 Cada punto es un día de mi último año: cuanto más brilla, más programé ese día. Las estrellas más brillantes forman mi nombre.
