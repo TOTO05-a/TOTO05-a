@@ -1,7 +1,7 @@
 """Une guion + transcripción y genera tiempos.json. Uso: tiempos.py narr.json asr.json salida.json"""
 import json,sys,re,unicodedata,difflib,os
 nz=lambda s:re.sub(r'[^a-z0-9ñ]','',''.join(ch for ch in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(ch)!='Mn'))
-N,A=json.load(open(sys.argv[1])),json.load(open(sys.argv[2])); NUM={'42':['cuarenta','y','dos'],'12':['doce'],'5':['cinco'],'1':['uno']}
+N,A=json.load(open(sys.argv[1])),json.load(open(sys.argv[2])); NUM={'42':['cuarenta','y','dos'],'12':['doce'],'5':['cinco'],'1':['uno'],'20':['veinte']}
 A=[[w,a[1]+(a[2]-a[1])*i/len(q),a[1]+(a[2]-a[1])*(i+1)/len(q)] for a in A for q in [NUM.get(nz(a[0]),[a[0]])] for i,w in enumerate(q)]; P=[]; ANIO={'mil novecientos ochenta y ocho':'1988','mil novecientos veintinueve':'1929'}
 for f in N:
     x=re.sub('mil novecientos [a-zé ]+',lambda m:ANIO.get(m.group(0),m.group(0)),f['t'])
