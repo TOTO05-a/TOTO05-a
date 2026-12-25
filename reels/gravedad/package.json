@@ -1,0 +1,8 @@
+{
+  "name": "reel-gravedad",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src/principal.js --bundle --format=iife --outfile=paquete.js --log-level=warning" },
+  "dependencies": { "three": "0.170.0", "@fontsource/lilita-one": "^5.1.0" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

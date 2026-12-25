@@ -17,3 +17,15 @@ Pasos para un episodio nuevo (carpeta `EP/`), con el entorno de voz en la carpet
 `node comun/render.cjs EP fotos 1,5,9 carpeta` saca cuadros sueltos para revisar. Los videos terminados quedan en `EP/salida/`, fuera de git.
 
 Fuentes: Anton, Nunito y Caveat Brush (OFL), Permanent Marker (Apache 2.0).
+
+## Reels en 3D (`gravedad/`)
+
+"En este pueblo la gravedad se paga" usa Three.js y no comparte el dibujo de papel recortado. `src/gente.js` tiene los personajes, `src/mundo.js` los escenarios, `src/escenas.js` los planos y `src/efectos.js` los textos y partículas.
+
+1. `npm install && npm run build` dentro de `gravedad/`.
+2. En la carpeta de voz: `python gravedad/narrar.py gravedad/guion.json grav` (una voz por personaje, campo `q`), y después `comun/transcribir.py grav` como en los demás.
+3. `python comun/tiempos.py grav_narr.json asr_grav.json gravedad/tiempos.json` y `python gravedad/extras.py gravedad/tiempos.json grav_narr.json grav_narr.wav`.
+4. `node render.cjs plan` escribe `marcas.json` (momentos de cada golpe) y `python musica.py musica.wav tiempos.json marcas.json CARPETA_DE_VOZ` pone la música y los efectos en esos momentos.
+5. `bash mezcla.sh grav_narr.wav musica.wav final.wav tiempos.json` y `./render.sh final.wav salida/video.mp4`.
+
+`./hoja.sh 1,5,9 hoja.jpg` arma una hoja de contacto para revisar cuadros. Fuente: Lilita One (OFL).
