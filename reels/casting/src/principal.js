@@ -7,10 +7,10 @@ import guion from '../guion.json';
 const COLOR = { beto: '#ffd92e', abuela: '#d9a3ff', alcalde: '#7ff09a', nina: '#ff9fd0', facundo: '#ffb347' };
 const QUIEN = { beto: 'BETO', abuela: 'LA ABUELA', alcalde: 'EL ALCALDE', nina: 'LA NIÑA', facundo: 'DON FACUNDO' };
 const TOMA = { // posición, cámara y conjunto de cada personaje
-  beto: { set: 'pueblo', y: 0, cam: [[0, 1.95, 11.2], [0, 1.95, 6]], z: 6 },
-  abuela: { set: 'pueblo', y: 0, cam: [[0, 1.6, 10.4], [0, 1.6, 6]], z: 6 },
-  nina: { set: 'pueblo', y: 0, cam: [[0, 1.2, 9.6], [0, 1.25, 6]], z: 6 },
-  facundo: { set: 'pueblo', y: 0, cam: [[0, 2.3, 12.4], [0, 2.3, 6]], z: 6 },
+  beto: { set: 'pueblo', y: 0, cam: [[0, 2.15, 11.4], [0, 2.15, 6]], z: 6 },
+  abuela: { set: 'pueblo', y: 0, cam: [[0, 1.85, 10.7], [0, 1.85, 6]], z: 6 },
+  nina: { set: 'pueblo', y: 0, cam: [[0, 1.45, 9.8], [0, 1.48, 6]], z: 6 },
+  facundo: { set: 'pueblo', y: 0, cam: [[0, 2.6, 13.0], [0, 2.6, 6]], z: 6 },
   alcalde: { set: 'oficina', luz: 'oficina', y: .55, cam: [[0, 3.3, 6.9], [0, 2.85, 0]], z: -.2 },
 };
 const planos = (G, total) => guion.map((g, i) => {
@@ -28,7 +28,7 @@ const planos = (G, total) => guion.map((g, i) => {
     rect(c, -330, -112, 660, 236, 60, 'rgba(15,10,25,.45)'); rect(c, -336, -124, 672, 236, 60, col, '#15111c', 12);
     texto(c, `VOZ ${g.num}`, 0, -2, 190, '#15111c'); c.restore();
     FX.etiqueta(c, `${QUIEN[g.q]} · ${g.nombre}`, 540, 486, paso(s, .06, .4), '#fff', '#15111c', 62, 0);
-    if (g.ahora) FX.etiqueta(c, 'LA DE AHORA', 540, 602, paso(s, .16, .5), '#ff5a4d', '#fff', 50, -.03);
+    if (g.ahora) FX.etiqueta(c, 'LA DE AHORA', 540, 1720, paso(s, .16, .5), '#ff5a4d', '#fff', 64, -.03);
   } };
 });
-arranca({ planos, utileria() {} });
+arranca({ planos, utileria(G) { G.limpia = G.cierraParticulas = () => {}; } });

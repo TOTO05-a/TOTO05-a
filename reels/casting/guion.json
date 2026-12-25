@@ -13,12 +13,13 @@
 {"id": "v12", "num": 12, "q": "abuela", "ref": "abuela1", "nombre": "REGAÑONA", "ahora": false, "t": "¡Aire fresco! ¡Con limón y con chile! ¿Y el pan?", "post": 0.75},
 {"id": "v13", "num": 13, "q": "abuela", "ref": "abuela3", "nombre": "DULCE", "ahora": false, "t": "¡Aire fresco! ¡Con limón y con chile! ¿Y el pan?", "post": 0.75},
 {"id": "v14", "num": 14, "q": "alcalde", "ref": "alcalde", "nombre": "VILLANO", "ahora": true, "t": "¡Eso es contrabando de aire! Todos pagan, y nadie sospecha nada.", "post": 0.75},
-{"id": "v15", "num": 15, "q": "alcalde", "ref": "alcalde2", "nombre": "DISCURSO", "ahora": false, "t": "¡Eso es contrabando de aire! Todos pagan, y nadie sospecha nada.", "post": 0.75},
-{"id": "v16", "num": 16, "q": "alcalde", "ref": "alcalde3", "nombre": "ASTUTO", "ahora": false, "t": "¡Eso es contrabando de aire! Todos pagan, y nadie sospecha nada.", "post": 0.75},
-{"id": "v17", "num": 17, "q": "nina", "ref": "nina", "nombre": "EMOCIONADA", "ahora": true, "t": "¡Mami, el mío huele a queso! ¡Quiero otro igualito!", "post": 0.75},
-{"id": "v18", "num": 18, "q": "nina", "ref": "nina2", "nombre": "DULCE", "ahora": false, "t": "¡Mami, el mío huele a queso! ¡Quiero otro igualito!", "post": 0.75},
-{"id": "v19", "num": 19, "q": "nina", "ref": "nina3", "nombre": "MANDONA", "ahora": false, "t": "¡Mami, el mío huele a queso! ¡Quiero otro igualito!", "post": 0.75},
-{"id": "v20", "num": 20, "q": "facundo", "ref": "facundo", "nombre": "GRAVE", "ahora": true, "t": "¡Vale cada centavo! Yo compré el plan premium, porque puedo.", "post": 0.75},
-{"id": "v21", "num": 21, "q": "facundo", "ref": "facundo1", "nombre": "PRESUMIDO", "ahora": false, "t": "¡Vale cada centavo! Yo compré el plan premium, porque puedo.", "post": 0.75},
-{"id": "v22", "num": 22, "q": "facundo", "ref": "facundo3", "nombre": "ELEGANTE", "ahora": false, "t": "¡Vale cada centavo! Yo compré el plan premium, porque puedo.", "post": 0.75}
+{"id": "v15", "num": 15, "q": "alcalde", "ref": "alcalde1", "nombre": "GRAVE", "ahora": false, "t": "¡Eso es contrabando de aire! Todos pagan, y nadie sospecha nada.", "post": 0.75},
+{"id": "v16", "num": 16, "q": "alcalde", "ref": "alcalde2", "nombre": "DISCURSO", "ahora": false, "t": "¡Eso es contrabando de aire! Todos pagan, y nadie sospecha nada.", "post": 0.75},
+{"id": "v17", "num": 17, "q": "alcalde", "ref": "alcalde3", "nombre": "ASTUTO", "ahora": false, "t": "¡Eso es contrabando de aire! Todos pagan, y nadie sospecha nada.", "post": 0.75},
+{"id": "v18", "num": 18, "q": "nina", "ref": "nina", "nombre": "EMOCIONADA", "ahora": true, "t": "¡Mami, el mío huele a queso! ¡Quiero otro igualito!", "post": 0.75},
+{"id": "v19", "num": 19, "q": "nina", "ref": "traviesa", "nombre": "MÁS GRANDE", "ahora": false, "t": "¡Mami, el mío huele a queso! ¡Quiero otro igualito!", "post": 0.75},
+{"id": "v20", "num": 20, "q": "nina", "ref": "nina3", "nombre": "MANDONA", "ahora": false, "t": "¡Mami, el mío huele a queso! ¡Quiero otro igualito!", "post": 0.75},
+{"id": "v21", "num": 21, "q": "facundo", "ref": "facundo", "nombre": "GRAVE", "ahora": true, "t": "¡Vale cada centavo! Yo compré el plan premium, porque puedo.", "post": 0.75},
+{"id": "v22", "num": 22, "q": "facundo", "ref": "facundo1", "nombre": "MUY GRAVE", "ahora": false, "t": "¡Vale cada centavo! Yo compré el plan premium, porque puedo.", "post": 0.75},
+{"id": "v23", "num": 23, "q": "facundo", "ref": "facundo3", "nombre": "ELEGANTE", "ahora": false, "t": "¡Vale cada centavo! Yo compré el plan premium, porque puedo.", "post": 0.75}
 ]
