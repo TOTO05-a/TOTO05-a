@@ -1,6 +1,6 @@
 [
  {"id": "h1", "q": "beto", "t": "En este pueblo, la gravedad se paga.", "post": 0.18},
- {"id": "h2", "q": "beto", "t": "Y si no pagas… adiós.", "post": 0.05},
+ {"id": "h2", "q": "beto", "t": "Y si no pagas… adiós.", "ritmo": 1, "post": 0.05},
  {"id": "g1", "q": "chepe", "t": "¡Aaaah!", "voz": "¡Aaaaaaaaah!", "mudo": true, "post": 0.12},
  {"id": "r1", "q": "beto", "t": "Cada mes te llega el recibo.", "post": 0.22},
  {"id": "r2", "q": "beto", "t": "Con el plan básico, caminas normal.", "post": 0.28},
@@ -14,11 +14,11 @@
  {"id": "n1", "q": "nina", "t": "¡Mami, yo quiero uno!", "post": 0.45},
  {"id": "o1", "q": "beto", "t": "Llegamos a pagar a las cinco y uno.", "post": 0.35},
  {"id": "o2", "q": "beto", "t": "Cerraban a las cinco.", "post": 0.55},
- {"id": "p1", "q": "beto", "t": "Y entonces… llegó una paloma.", "post": 1.9},
- {"id": "p2", "q": "beto", "t": "Una. Sola. Paloma.", "post": 0.3},
- {"id": "s1", "q": "beto", "t": "¡Abuela!", "voz": "¡Abuelaaaa!", "post": 0.15},
+ {"id": "p1", "q": "beto", "t": "Y entonces… llegó una paloma.", "ritmo": 1, "post": 1.9},
+ {"id": "p2", "q": "beto", "t": "Una. Sola. Paloma.", "ritmo": 1, "post": 0.3},
+ {"id": "s1", "q": "beto", "t": "¡Abuela, ayúdame!", "ritmo": 1, "toma": "s1_beto_5.wav", "post": 0.15},
  {"id": "s2", "q": "abuela", "t": "¡Ya que vas, me traes pan!", "post": 0.5},
- {"id": "u1", "q": "beto", "t": "Subí… y subí… y subí. Y arriba de las nubes, había otro pueblo.", "post": 0.5},
+ {"id": "u1", "q": "beto", "t": "Subí… y subí… y subí. Y arriba de las nubes, había otro pueblo.", "ritmo": 1, "post": 0.5},
  {"id": "u2", "q": "beto", "t": "Eran todos los que no pagaron. ¡Y estaban de fiesta!", "post": 0.35},
  {"id": "u3", "q": "beto", "t": "Sin renta, sin tareas y sin jefe.", "post": 0.6},
  {"id": "v1", "q": "beto", "t": "Pero atrás de la fiesta, encontré una aspiradora gigante. Con el nombre del alcalde.", "post": 0.4},
@@ -32,5 +32,5 @@
  {"id": "a2", "q": "abuela", "t": "¿Y el pan?", "post": 1.2},
  {"id": "e1", "q": "beto", "t": "Ahora la gravedad es gratis. Pero hoy… llegó otro recibo.", "post": 0.45},
  {"id": "e2", "q": "beto", "t": "El del oxígeno.", "post": 0.6},
- {"id": "e3", "q": "beto", "t": "¿Tú pagas… o aguantas la respiración?", "post": 2.2}
+ {"id": "e3", "q": "beto", "t": "¿Tú pagas… o aguantas la respiración?", "ritmo": 1, "post": 2.2}
 ]
