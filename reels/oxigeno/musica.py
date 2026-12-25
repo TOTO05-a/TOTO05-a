@@ -7,7 +7,6 @@ def trompetilla(d,f0=130,f1=62,v=1):      # globo que se desinfla
     t=tt(d); k=t/d; w=filt(rng.standard_normal(len(t)),'lowpass',14)*22; f=f0*(f1/f0)**k*(1+.22*np.clip(w,-1.4,1.4)); p=np.cumsum(f)/R
     s=np.tanh(3.2*(2*(p%1)-1))*(.55+.45*np.sign(np.sin(2*np.pi*(24+9*np.sin(t*7))*t))); return fade(filt(s,'bandpass',[130,2600])+.35*filt(rng.standard_normal(len(t)),'bandpass',[900,5000]),.015,.12)*.5*v
 def soplo(d,a=700,b=4200,v=1,p=((0,0),(.25,1),(1,0))): return env(filt(ruido(d),'bandpass',[a,b]),p)*.42*v
-def psst(d=.9,v=1): return env(filt(ruido(d),'highpass',3200),((0,0),(.02,1),(.5,.6),(1,0)))*.34*v
 def ronquido(d,v=1): t=tt(d); p=t*33+.6*np.sin(t*3); return env(filt((np.tanh(4*np.sin(2*np.pi*p))+.6*rng.standard_normal(len(t)))*np.clip(np.sin(2*np.pi*p),0,1),'bandpass',[90,1100]),((0,0),(.35,.7),(.8,1),(1,0)))*.95*v
 def bostezo(d,v=1): t=tt(d); f=np.interp(t/d,[0,.35,1],[210,330,130]); p=np.cumsum(f)/R; return env(filt(2*(p%1)-1,'bandpass',[250,1100])+.25*filt(rng.standard_normal(len(t)),'bandpass',[400,2500]),((0,0),(.3,1),(1,0)))*.32*v
 def boing(v=1): t=tt(1.0); f=150+95*np.sin(2*np.pi*13*t)*np.exp(-t*3.4)+60*np.exp(-t*9); p=2*np.pi*np.cumsum(f)/R; return fade((np.sin(p)+.45*np.sin(2*p)+.2*np.sin(3*p))*np.exp(-t*3.2),.003,.1)*.55*v
@@ -36,9 +35,6 @@ r0=P['ronca']; em,cc=X['embargo'],X['caeChepe']; put('mus',r0,pad([45,52,57,60],
 for x in X['ronca']: put('fx',x,ronquido(.62,.75),1,-.05); put('fx',x+.68,soplo(.45,1500,5000,.5))
 bucle(X['ronca'][-1]+1.2,em-.2,1.16,lambda k,t:(put('fx',t,ronquido(.55,.4)),0)); [put('fx',r0+.3+k*.09,tick(.35+.01*k)) for k in range(int((em-r0-.5)/.09))]; put('fx',wt('r3','cama')-.02,golpe(1.0),1,0,.1); put('fx',wt('r3','cama')-.02,madera(230,.9))
 put('fx',em,whoosh(.4,False,1.2),1,.4); put('fx',em,caja_r(1.0),1,.3,.2); put('fx',em+.1,resbala(.3,900,300,.8)); put('fx',cc,golpe(1.6),1,0,.3); put('fx',cc,boom(.9,50,.6)); put('fx',cc+.45,ronquido(.5,.7))
-# 5 aire importado: vals y un yodel silbado
-f0=P['facundo']; la=X['lata']; q=.27; bucle(f0,P['dinero']-.1,q,lambda k,t:put('mus',t,tuba([48,43][(k//3)%2],.3,.9)) if k%3==0 else [put('mus',t,pluck(m,.22,.6),.9,.2,.1) for m in([64,67,72] if (k//3)%2==0 else [62,65,71])]); put('fx',f0,whoosh(.3,True,.5))
-put('fx',la,psst(1.2,1.2),1,.3,.2); put('fx',la,corcho(.6)); [put('fx',la+.15+k*.09,bell(91+[0,4,7,12,7,4,9,12][k%8],.35),1,(-1)**k*.5,.4) for k in range(12)]; [put('mus',Z('f1')+.05+x,silbido(m,d,1.2),1,0,.5) for x,m,d in((0,72,.12),(.12,81,.2),(.32,76,.12),(.44,84,.34))]
 # 6-7 otra vez el dinero, otra vez las papitas
 comedia(P['dinero'],P['papitas']-.05,('Am','F'),True,.85); put('fx',wt('b1','dio')-.1,aleteo(.2,1)); j0,j1=X['jala']; [put('fx',t,resbala(.14,260,330,.5)) for t in np.arange(wt('b1','dio')+.25,j1-.1,.28)]; put('fx',j1,corcho(.9)); put('fx',j1,aleteo(.3,1.2)); put('fx',wt('b1','otra')-.03,boom(1.0,48,.5)); put('mus',wt('b1','otra')-.03,tuba(41,.35,1.1))
 ll=X['lluvia']; bucle(P['papitas'],ll,B/2,lambda k,t:put('mus',t,pluck([60,63][k%2],.15,.7),1,.1)); put('mus',ll,trompeta([60,64,67,72],.5,.9),1,0,.25); comedia(ll+.02,P['abre']-.05,('C','G'),True,.95); [put('fx',ll+x,aleteo(.12,1.1),1,p) for x,p in zip(np.sort(rng.random(26)*1.15),rng.random(26)*1.6-.8)]; [put('fx',ll+.35+k*.09,poof(.22),1,(-1)**k*.4) for k in range(10)]; put('fx',Z('b2')+.05,crunch(1.4))
