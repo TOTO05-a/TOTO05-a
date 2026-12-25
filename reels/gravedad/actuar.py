@@ -8,11 +8,16 @@ m=Qwen3TTSModel.from_pretrained(os.environ.get('MODELO','mqb'),device_map='cpu',
 def voz(q):
     if q not in R: R[q]=m.create_voice_clone_prompt(ref_audio=f'{V}/{q}.wav',ref_text=open(f'{V}/{q}.txt').read().strip())[0]
     return R[q]
+L=[]
 for g in G:
     if g.get('mudo') or (IDS and g['id'] not in IDS): continue
-    x=g.get('voz',g['t']); q=g.get('ref',g['q']); n=[f"{D}/{g['id']}_{q}_{k}.wav" for k in range(K)]
-    if all(map(os.path.exists,n)): continue
-    t=time.time(); torch.manual_seed(zlib.crc32((g['id']+x).encode())+int(os.environ.get('SEMILLA','0')))
-    w,sr=m.generate_voice_clone(text=[x]*K,language=['Spanish']*K,voice_clone_prompt=[voz(q)]*K,max_new_tokens=int(12.5*(3+len(x)/8)))
-    for f,a in zip(n,w): sf.write(f,a,sr)
-    print(g['id'],q,[round(len(a)/sr,1) for a in w],'en',round(time.time()-t),'s',flush=True)
+    x=g.get('voz',g['t']); q=g.get('ref',g['q'])
+    for k in range(K):
+        f=f"{D}/{g['id']}_{q}_{k}.wav"
+        if not os.path.exists(f): L.append((x,q,f))
+L.sort(key=lambda z:len(z[0])); B=int(os.environ.get('LOTE','12'))      # juntas las de largo parecido: el lote dura lo que dura la más larga
+for i in range(0,len(L),B):
+    z=L[i:i+B]; t=time.time(); torch.manual_seed(zlib.crc32(z[0][2].encode())+int(os.environ.get('SEMILLA','0')))
+    w,sr=m.generate_voice_clone(text=[c[0] for c in z],language=['Spanish']*len(z),voice_clone_prompt=[voz(c[1]) for c in z],max_new_tokens=int(12.5*(3+len(z[-1][0])/8)))
+    for (x,q,f),a in zip(z,w): sf.write(f,a,sr)
+    print(f'{i+len(z)}/{len(L)}',' '.join(f"{os.path.basename(c[2])[:-4]}:{len(a)/sr:.1f}" for c,a in zip(z,w)),'en',round(time.time()-t),'s',flush=True)

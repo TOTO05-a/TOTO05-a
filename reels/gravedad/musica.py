@@ -27,7 +27,9 @@ def tris(v=1): t=tt(.35); return (filt(rng.standard_normal(len(t)),'highpass',25
 def aspira(d,v=1): t=tt(d); f=118+4*np.sin(2*np.pi*.7*t); p=np.cumsum(f)/R; return (filt(rng.standard_normal(len(t)),'bandpass',[250,2600])*.5+.3*np.tanh(2.2*np.sin(2*np.pi*p))+.16*np.sin(2*np.pi*p*4.02)+.1*np.sin(2*np.pi*p*9.01))*.42*v
 def grillo(v=1): t=tt(.42); return np.sin(2*np.pi*4300*t)*np.clip(np.sin(2*np.pi*31*t),0,1)*np.clip(np.sin(2*np.pi*t/.21),0,1)**.5*.1*v
 def grito(nombre,r0,r1,d,v=1):
-    a,_=sf.read(f'{G}/grav_grito_{nombre}.wav'); a=a[np.where(np.abs(a)>.02)[0][0]:]; a=a[int(.08*R):int(1.05*R)]; b=np.concatenate([a,a[::-1],a,a[::-1],a]); k=int(d*R); i=np.cumsum(np.linspace(r0,r1,k)); i=i[i<len(b)-2]; s=np.interp(i,np.arange(len(b)),b); return fade(s/np.max(np.abs(s))*.55*v,.03,.12)
+    a,_=sf.read(f'{G}/grav_grito_{nombre}.wav'); a=a[np.where(np.abs(a)>.02)[0][0]:]; k=int(d*R); i=np.cumsum(np.linspace(r0,r1,k)); n=int(.12*R)
+    if i[-1]>len(a)-2: a=np.concatenate([a[:-n],a[-n:]*np.linspace(1,0,n)+a[::-1][:n]*np.linspace(0,1,n),a[::-1][n:]])     # solo si no alcanza: sigue de regreso, con la unión fundida
+    i=i[i<len(a)-2]; s=np.interp(i,np.arange(len(a)),a); return fade(s/np.max(np.abs(s))*.55*v,.03,.12)
 def tarola(t0,t1): bucle(t0,t1,.055,lambda k,t: put('drm',t,snare(.18+.5*(t-t0)/(t1-t0)),.7))
 def disco(d=.5,v=1): t=tt(d); f=900*np.abs(np.sin(2*np.pi*3.3*t+.4)); return fade(filt(rng.standard_normal(len(t)),'bandpass',[700,6000])*.4*np.abs(np.sin(2*np.pi*3.3*t))+.3*np.sin(2*np.pi*np.cumsum(f)/R),.01,.05)*.6*v
 def golpeB(ms,t,v=1): put('mus',t,trompeta(ms,1.1,1.1*v),1,0,.4); put('drm',t,kick(1)); put('drm',t,boom(1.6,44,.55*v))
@@ -133,7 +135,7 @@ dz=P['desconecta']; tarola(dz+.15,sa-.03); [put('fx',dz+.3+k*.27,resbala(.2,230,
 si=P['silencio']; ca=X['caen']; [put('fx',si+.25+k*.95,grillo(1.0),1,.4,.3) for k in range(3)]; t=tt(ca-si); put('fx',si,fade(filt(rng.standard_normal(len(t)),'bandpass',[250,900])*(.5+.3*np.sin(t*1.8)),.3,.3)*.16,1); put('fx',P['abajo']+1.55,resbala(.22,300,210,.7)); put('fx',ca-.32,heart(1.1)); put('mus',P['abajo']+.75,tuba(40,.5,.8))
 # 19 caída
 go=X['golpe']; put('fx',ca+.24,resbala(1.3,1500,420,.7),1,.1,.3)
-for k in range(8): r=.75+.13*k; put('fx',ca+.22+.03*k,env(grito(['chepe','todos'][k%2],r*1.1,r*.95,P['golpe']-ca-.15,.42),[(0,0),(.05,1),(.75,.8),(1,.0)]),1,-.8+.22*k,.35)
+for k in range(8): r=.75+.13*k; put('fx',ca+.22+.03*k,env(grito(['chepe','todos','mujer'][k%3],r*1.1,r*.95,P['golpe']-ca-.15,.42),[(0,0),(.05,1),(.75,.8),(1,.0)]),1,-.8+.22*k,.35)
 put('fx',ca+.4,whoosh(.8,True,1.0)); put('fx',P['caida'],env(filt(rng.standard_normal(int((P['golpe']-P['caida'])*R)),'bandpass',[300,2400]),[(0,.5),(1,.9)])*.4); bucle(P['golpe'],go-.75,B/2,lambda k,t:put('mus',t,pluck([72,76,79,76][k%4],.18,.8),1,.1,.1)); put('fx',P['golpe']+.1,caja_r(.6),.8,.2); put('fx',go-1.15,resbala(1.13,1700,330,1.0),1,0,.25); put('fx',go-.62,corcho(.6)); [put('fx',go-.5+.03*k,env(grito(['todos','chepe'][k%2],.8+.12*k,1.25+.12*k,.5,.4),[(0,.1),(1,1)]),1,-.6+.24*k,.2) for k in range(6)]
 put('fx',go,golpe(2.2),1,0,.5); put('fx',go,boom(2.8,36,1.6),1,0,.3); put('fx',go,filt(rng.standard_normal(int(1.7*R)),'bandpass',[120,3800])*np.exp(-tt(1.7)*2.6)*1.0,1,0,.4); [put('fx',go+.1+.07*k+.05*rng.random(),(golpe(.5) if k%3 else metal(.9)),.8,rng.random()*1.6-.8,.2) for k in range(14)]; put('fx',go+.35,aleteo(1.6,1.6),1,-.2); put('fx',go+1.0,caja_r(.8),1,.3,.3)
 # 20 billetes y pan

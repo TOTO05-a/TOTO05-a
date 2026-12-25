@@ -1,5 +1,5 @@
 """narrar.py guion.json prefijo carpeta_tomas [gritos] : une las tomas elegidas (eleccion.json) en una sola pista con las pausas del guion.
-Deja prefijo_narr.wav y prefijo_narr.json. Con una carpeta de gritos copia grito_chepe.wav y grito_todos.wav para musica.py."""
+Deja prefijo_narr.wav y prefijo_narr.json. Con una carpeta de gritos copia los tres gritos para musica.py."""
 import json,sys,os,subprocess,numpy as np,soundfile as sf
 G,pre,D=json.load(open(sys.argv[1])),sys.argv[2],sys.argv[3]; SR=48000; E=json.load(open(f'{D}/eleccion.json'))
 def lee(f,fx='anull'):
@@ -17,5 +17,5 @@ a=np.zeros(int((t+.5)*SR),np.float32)
 for u,s in P: i=int(u*SR); a[i:i+len(s)]+=s
 sf.write(f'{pre}_narr.wav',a,SR); json.dump(T,open(f'{pre}_narr.json','w'),ensure_ascii=False,indent=0)
 if len(sys.argv)>4:
-    for q in ('chepe','todos'): sf.write(f'{pre}_grito_{q}.wav',lee(f'{sys.argv[4]}/grito_{q}.wav'),SR)
+    for q in ('chepe','todos','mujer'): sf.write(f'{pre}_grito_{q}.wav',lee(f'{sys.argv[4]}/grito_{q}.wav'),SR)
 print('total',round(t,2)); print(' | '.join(f"{x['id']} {x['ini']:.1f}-{x['fin']:.1f}" for x in T))
