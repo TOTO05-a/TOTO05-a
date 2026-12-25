@@ -1,0 +1,20 @@
+[
+ {"id":"hook","t":"Despiertas… y no sabes quién eres.","post":0.35},
+ {"id":"nombre","t":"No recuerdas tu nombre. Solo te quedan seis pistas.","post":0.45},
+ {"id":"p1a","t":"Caracas, mil novecientos ochenta y ocho.","post":0.15},
+ {"id":"p1b","t":"Tu papá vende helados. Tu mamá es maestra.","post":0.5},
+ {"id":"p2a","t":"Todavía eres un niño… cuando ella muere.","post":0.45},
+ {"id":"p2b","t":"Y a los doce, te quitan a tu hermano.","post":0.7},
+ {"id":"p3a","t":"Pero tú no gritas. Tú escribes.","post":0.25},
+ {"id":"p3b","t":"Y todo ese dolor, lo conviertes en rimas.","post":0.45},
+ {"id":"p4","t":"Armas un grupo con tus amigos. Pero no hay dinero, y esas canciones nunca salen.","post":0.45},
+ {"id":"p5","t":"Después, sacas dos discos. Uno se llama Vida. El otro… Muerte.","post":0.6},
+ {"id":"p6a","t":"Y tu nombre viene de un perro. Un perro de tres cabezas,","post":0.1},
+ {"id":"p6b","t":"que cuida la puerta del inframundo.","post":0.6},
+ {"id":"q","t":"¿Ya sabes quién eres?","post":3.3},
+ {"id":"rev","t":"Eres Tirone González. Eres… Canserbero.","post":0.8},
+ {"id":"f1","t":"Te fuiste con solo veintiséis años.","post":0.3},
+ {"id":"f2","t":"Y ocho años después, te nombraron el número uno del rap en español.","post":0.5},
+ {"id":"f3","t":"Tu cuerpo se apagó. Pero tu voz… no.","post":0.7},
+ {"id":"cta","t":"¿En qué pista lo supiste?","post":2.3}
+]

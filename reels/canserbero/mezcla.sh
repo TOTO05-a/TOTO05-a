@@ -1,0 +1,7 @@
+#!/bin/bash
+# mezcla.sh voz.wav musica.wav salida.wav : limpia la voz, baja la música cuando habla y normaliza a -14 LUFS
+set -e; T=$(python3 -c "import json;print(json.load(open('$(dirname "$0")/tiempos.json'))['total'])")
+ffmpeg -v error -y -i "$1" -i "$2" -filter_complex "[0:a]aresample=48000,rubberband=pitch=0.955,highpass=f=70,equalizer=f=130:t=q:w=1:g=2.5,equalizer=f=420:t=q:w=1.2:g=-2,equalizer=f=3600:t=q:w=1:g=3,acompressor=threshold=-22dB:ratio=3.2:attack=6:release=120:makeup=7dB,alimiter=limit=.8,apad=whole_dur=$T,asplit=3[v][sc][r];[r]aecho=.7:.6:46|83|131:.28|.2|.12,highpass=f=300,lowpass=f=4200,volume=.22[rv];[1:a][sc]sidechaincompress=threshold=.035:ratio=5:attack=14:release=320:makeup=1[m];[v]volume=1.25,aformat=channel_layouts=stereo[v2];[rv]aformat=channel_layouts=stereo[r2];[m]volume=.74[m2];[v2][r2][m2]amix=inputs=3:normalize=0,atrim=0:$T[a]" -map "[a]" -ar 48000 /tmp/premezcla_$$.wav
+J=$(ffmpeg -hide_banner -i /tmp/premezcla_$$.wav -af loudnorm=I=-14:TP=-1.2:LRA=9:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+g(){ echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
+ffmpeg -v error -y -i /tmp/premezcla_$$.wav -af "loudnorm=I=-14:TP=-1.2:LRA=9:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 "$3"; rm /tmp/premezcla_$$.wav
