@@ -1,7 +1,8 @@
 // node render.cjs plan | portada salida.jpg [t] | fotos t1,t2,... carpeta | hoja t1,t2,... salida.jpg | video desde hasta salida.mp4
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const DIR = path.resolve(process.env.EPI ?? __dirname);   // EPI=../oxigeno dibuja otro episodio con el mismo motor
-const FPS = 30, [modo, a, b, salida] = process.argv.slice(2);
+const FPS = +(process.env.FPS ?? 30),   // FPS=15 para borradores
+   [modo, a, b, salida] = process.argv.slice(2);
 (async () => {
   const br = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', e => { console.error('ERROR', e.message); process.exitCode = 1; }); p.on('console', m => m.type() === 'error' && console.error(m.text()));

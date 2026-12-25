@@ -34,3 +34,6 @@ La serie "En este pueblo" usa Three.js y no comparte el dibujo de papel recortad
 Para la parte 2 se compila con `npm run oxigeno` y se agrega `EPI=../oxigeno` antes de `node render.cjs`, `./render.sh` y `./hoja.sh`.
 
 `./hoja.sh 1,5,9 hoja.jpg` arma una hoja de contacto para revisar cuadros. Fuente: Lilita One (OFL).
+
+## Casting de voces
+`casting/` hace un video con cada voz numerada para elegir: `guion.json` dice qué personaje habla, con qué muestra (`ref`) y qué frase; las muestras inventadas están en `casting/voces/` y las que ya usan los episodios en `gravedad/voces/`. Se arma igual que un episodio, con las dos carpetas de voces juntas, y se dibuja con `FPS=15 EPI=../casting ./render.sh ...`. Para usar una voz elegida, copiar su `.wav` y su `.txt` sobre los del personaje en `gravedad/voces/`.
