@@ -9,7 +9,7 @@ Me gasté el dinero en papitas y una sola paloma hizo el resto. 🐦
 
 **Hashtags:** #enestepueblo #historiasanimadas #animacion3d #humor #parati
 
-**Portada:** `portada-gravedad.jpg`
+**Portada:** `portada-gravedad.jpg` (se hace con `node render.cjs portada salida/portada-gravedad.jpg 0.4`)
 
 **Comentario para fijar:** Si este llega a 1,000 comentarios, hago la parte 2: el recibo del oxígeno. 🫁
 

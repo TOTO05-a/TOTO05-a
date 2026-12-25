@@ -1,4 +1,4 @@
-// node render.cjs plan | fotos t1,t2,... carpeta | hoja t1,t2,... salida.jpg | video desde hasta salida.mp4
+// node render.cjs plan | portada salida.jpg [t] | fotos t1,t2,... carpeta | hoja t1,t2,... salida.jpg | video desde hasta salida.mp4
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const FPS = 30, [modo, a, b, salida] = process.argv.slice(2);
 (async () => {
@@ -6,8 +6,9 @@ const FPS = 30, [modo, a, b, salida] = process.argv.slice(2);
   p.on('pageerror', e => { console.error('ERROR', e.message); process.exitCode = 1; }); p.on('console', m => m.type() === 'error' && console.error(m.text()));
   await p.goto('file://' + path.join(__dirname, 'escena.html')); await p.waitForFunction(() => window.lista && window.preparar, null, { timeout: 90000 });
   const plan = await p.evaluate(d => preparar(d), JSON.parse(fs.readFileSync(path.join(__dirname, 'tiempos.json'))));
-  const shot = (t, q, e = 1) => p.evaluate(([t, q, e]) => { cuadro(t); let c = document.getElementById('cv'); if (e !== 1) { const k = document.createElement('canvas'); k.width = 1080 * e; k.height = 1920 * e; const x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, k.width, k.height); c = k; } return c.toDataURL('image/jpeg', q).slice(23); }, [t, q, e]).then(s => Buffer.from(s, 'base64'));
+  const shot = (t, q, e = 1, por = false) => p.evaluate(([t, q, e, por]) => { cuadro(t, por); let c = document.getElementById('cv'); if (e !== 1) { const k = document.createElement('canvas'); k.width = 1080 * e; k.height = 1920 * e; const x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, k.width, k.height); c = k; } return c.toDataURL('image/jpeg', q).slice(23); }, [t, q, e, por]).then(s => Buffer.from(s, 'base64'));
   if (modo === 'plan') { plan.forEach(q => console.log(q.join('\t'), (q[2] - q[1]).toFixed(2))); fs.writeFileSync(path.join(__dirname, 'marcas.json'), JSON.stringify({ planos: Object.fromEntries(plan.map(q => [q[0], q[1]])), ...await p.evaluate(() => marcas) })); }
+  else if (modo === 'portada') fs.writeFileSync(a, await shot(+(b ?? 0), .95, 1, true));
   else if (modo === 'fotos') { fs.mkdirSync(b, { recursive: true }); let i = 0; for (const t of a.split(',').map(Number)) fs.writeFileSync(path.join(b, String(i++).padStart(3, '0') + '.jpg'), await shot(t, .92, +(salida ?? 1))); }
   else {
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', FPS, '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', '-threads', '1', '-r', FPS, salida], { stdio: ['pipe', 'inherit', 'inherit'] });

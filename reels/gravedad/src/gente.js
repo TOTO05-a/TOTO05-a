@@ -8,14 +8,14 @@ function pintaCara(c, f) {
   for (const i of [0, 1]) {
     const x = ox[i], s = i ? 1 : -1; let rx = 30, ry = 38, pr = 17;
     if (ojos === 'susto') { rx = 36; ry = 46; pr = 9; } if (ojos === 'grande') { rx = 36; ry = 45; pr = 24; }
-    if (ojos === 'feliz' || (ojos === 'cerrado')) { c.strokeStyle = '#171219'; c.lineWidth = 12; c.beginPath(); if (ojos === 'feliz') c.arc(x, oy + 12, 27, PI * 1.12, PI * 1.88); else c.arc(x, oy - 14, 27, PI * .15, PI * .85); c.stroke(); }
+    if (ojos === 'feliz' || ojos === 'cerrado' || (parp > .62 && ojos !== 'apretado')) { c.strokeStyle = '#171219'; c.lineWidth = 12; c.beginPath(); if (ojos === 'feliz') c.arc(x, oy + 12, 27, PI * 1.12, PI * 1.88); else c.arc(x, oy - 14, 27, PI * .15, PI * .85); c.stroke(); }
     else if (ojos === 'apretado') { c.strokeStyle = '#171219'; c.lineWidth = 12; c.beginPath(); c.moveTo(x - s * -26, oy - 20); c.lineTo(x - s * 20, oy + 2); c.lineTo(x - s * -26, oy + 24); c.stroke(); }
     else {
       const ab = ojos === 'aburrido' ? .5 : ojos === 'enojo' ? .74 : 1; c.save(); c.beginPath(); c.ellipse(x, oy, rx, ry, 0, 0, 7); c.fillStyle = '#fff'; c.fill(); c.clip();
       c.fillStyle = '#171219'; c.beginPath(); c.ellipse(x + mx * (rx - pr * .7), oy + my * (ry - pr), pr, pr * 1.18, 0, 0, 7); c.fill();
       if (ojos !== 'susto') { c.fillStyle = '#fff'; c.beginPath(); c.arc(x + mx * (rx - pr * .7) + pr * .34, oy + my * (ry - pr) - pr * .45, pr * .34, 0, 7); c.fill(); }
       if (cor) { c.fillStyle = '#ffc21a'; c.font = '62px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$', x, oy + 3); }
-      const cub = Math.max(parp, 1 - ab); if (cub > 0) { c.fillStyle = f.piel; c.fillRect(x - 50, oy - ry - 4, 100, (ry * 2 + 8) * cub); c.fillStyle = '#171219'; c.fillRect(x - 50, oy - ry - 6 + (ry * 2 + 8) * cub, 100, 9); }
+      const cub = Math.max(parp, 1 - ab); if (cub > 0) { c.fillStyle = f.parpado; c.fillRect(x - 50, oy - ry - 4, 100, (ry * 2 + 8) * cub); c.fillStyle = '#171219'; c.fillRect(x - 50, oy - ry - 6 + (ry * 2 + 8) * cub, 100, 9); }
       c.restore(); c.strokeStyle = '#171219'; c.lineWidth = 5; c.beginPath(); c.ellipse(x, oy, rx, ry, 0, 0, 7); c.stroke();
     }
     if (arr) { c.strokeStyle = 'rgba(90,40,20,.35)'; c.lineWidth = 5; for (const k of [0, 1]) { c.beginPath(); c.arc(x + s * 30, 118 + k * 13, 14, s > 0 ? -.5 : PI - .5, s > 0 ? .5 : PI + .5); c.stroke(); } }
@@ -108,7 +108,7 @@ export class Persona {
     this.cab.rotation.z = -s * .12; return this;
   }
   infla(k) { this.cach.forEach((c, i) => { c.visible = k > .02; c.scale.setScalar(.3 + k * 1.02); }); this.cab.scale.set(1 + k * .1, 1 + k * .03, 1 + k * .06); return this; }
-  listo(t) { if (!this.g.visible) return; const f = { ...this.f, piel: '#' + this.mp.color.getHexString(), cc: this.o.cc ?? this.o.cp, arr: this.o.arrugas ?? 0 }; if (f.parp === undefined) { const q = (t + azar(this.id + 3) * 3) % (2.6 + azar(this.id) * 1.4); f.parp = q < .13 && (f.ojos ?? 'normal') !== 'susto' ? S(q / .13 * PI) : 0; } for (const k in f) if (typeof f[k] === 'number') f[k] = Math.round(f[k] * 40) / 40; const s = JSON.stringify(f); if (s !== this.k) { this.k = s; pintaCara(this.cx, f); this.tx.needsUpdate = true; } }
+  listo(t) { if (!this.g.visible) return; const f = { ...this.f, parpado: '#' + this.mp.color.clone().multiplyScalar(.8).getHexString(), cc: this.o.cc ?? this.o.cp, arr: this.o.arrugas ?? 0 }; if (f.parp === undefined) { const q = (t + azar(this.id + 3) * 3) % (2.6 + azar(this.id) * 1.4); f.parp = q < .13 && (f.ojos ?? 'normal') !== 'susto' ? S(q / .13 * PI) : 0; } for (const k in f) if (typeof f[k] === 'number') f[k] = Math.round(f[k] * 40) / 40; const s = JSON.stringify(f); if (s !== this.k) { this.k = s; pintaCara(this.cx, f); this.tx.needsUpdate = true; } }
   mano(k, v = new THREE.Vector3()) { this.g.updateWorldMatrix(true, true); return this.br[k].mano.getWorldPosition(v); }
   punto(g, x = 0, y = 0, z = 0) { this.g.updateWorldMatrix(true, true); return this[g].localToWorld(new THREE.Vector3(x, y, z)); }
 }
