@@ -23,7 +23,10 @@ Fuentes: Anton, Nunito y Caveat Brush (OFL), Permanent Marker (Apache 2.0).
 "En este pueblo la gravedad se paga" usa Three.js y no comparte el dibujo de papel recortado. `src/gente.js` tiene los personajes, `src/mundo.js` los escenarios, `src/escenas.js` los planos y `src/efectos.js` los textos y partículas.
 
 1. `npm install && npm run build` dentro de `gravedad/`.
-2. En la carpeta de voz: `python gravedad/narrar.py gravedad/guion.json grav` (una voz por personaje, campo `q`), y después `comun/transcribir.py grav` como en los demás.
+2. Voces, con Qwen3-TTS (`pip install qwen-tts`, modelo `Qwen3-TTS-12Hz-1.7B-Base`, licencia Apache 2.0). `gravedad/voces/` tiene la muestra de cada personaje: son voces inventadas con el modelo VoiceDesign, no imitan a nadie. Para otro episodio se usan las mismas.
+   - `MODELO=ruta python gravedad/actuar.py gravedad/guion.json gravedad/voces tomas 5` graba cinco tomas de cada frase.
+   - `python gravedad/elegir.py gravedad/guion.json tomas WHISPER UTMOS` mide las tomas y elige la mejor. Con `"toma": "archivo.wav"` en el guion se manda a mano.
+   - `python gravedad/narrar.py gravedad/guion.json grav tomas gravedad/voces` las une. Después va `comun/transcribir.py grav`, como en los demás.
 3. `python comun/tiempos.py grav_narr.json asr_grav.json gravedad/tiempos.json` y `python gravedad/extras.py gravedad/tiempos.json grav_narr.json grav_narr.wav`.
 4. `node render.cjs plan` escribe `marcas.json` (momentos de cada golpe) y `python musica.py musica.wav tiempos.json marcas.json CARPETA_DE_VOZ` pone la música y los efectos en esos momentos.
 5. `bash mezcla.sh grav_narr.wav musica.wav final.wav tiempos.json` y `./render.sh final.wav salida/video.mp4`.

@@ -16,7 +16,7 @@
  {"id": "o2", "q": "beto", "t": "Cerraban a las cinco.", "post": 0.55},
  {"id": "p1", "q": "beto", "t": "Y entonces… llegó una paloma.", "post": 1.9},
  {"id": "p2", "q": "beto", "t": "Una. Sola. Paloma.", "post": 0.3},
- {"id": "s1", "q": "beto", "t": "¡Abuela!", "voz": "¡Abuela!", "post": 0.15, "estira": 1.7},
+ {"id": "s1", "q": "beto", "t": "¡Abuela!", "voz": "¡Abuelaaaa!", "post": 0.15},
  {"id": "s2", "q": "abuela", "t": "¡Ya que vas, me traes pan!", "post": 0.5},
  {"id": "u1", "q": "beto", "t": "Subí… y subí… y subí. Y arriba de las nubes, había otro pueblo.", "post": 0.5},
  {"id": "u2", "q": "beto", "t": "Eran todos los que no pagaron. ¡Y estaban de fiesta!", "post": 0.35},
