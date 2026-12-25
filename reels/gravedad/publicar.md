@@ -11,10 +11,9 @@ Me gasté el dinero en papitas y una sola paloma hizo el resto. 🐦
 
 **Portada:** `portada-gravedad.jpg` (se hace con `node render.cjs portada salida/portada-gravedad.jpg 0.4`)
 
-**Comentario para fijar:** Si este llega a 1,000 comentarios, hago la parte 2: el recibo del oxígeno. 🫁
+**Comentario para fijar:** La parte 2 ya viene: el recibo del oxígeno. 🫁 ¿Tú sí lo pagarías?
 
 ## Historia
 Idea, guion, personajes, música y efectos propios. Es animación 3D con personajes de bloques hechos desde cero: no usa Roblox ni sus modelos, así que no conviene escribir que está hecha en Roblox.
 
-## Para la parte 2
-El oxígeno también se cobra. Quedan listos los personajes (Beto, la abuela, don Chepe, don Facundo, el alcalde y la paloma) y los escenarios.
+Las voces son inventadas con inteligencia artificial y no imitan a nadie. TikTok, YouTube e Instagram piden marcar el contenido hecho con IA cuando parece real; este es una caricatura, pero se puede marcar sin problema.
