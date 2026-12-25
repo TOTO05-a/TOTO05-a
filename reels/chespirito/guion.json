@@ -1,0 +1,20 @@
+[
+ {"id":"hook","t":"Despiertas… y no sabes quién eres.","post":0.35},
+ {"id":"nombre","t":"El espejo no te reconoce. Solo te quedan seis pistas.","post":0.45},
+ {"id":"p1a","t":"Ciudad de México, mil novecientos veintinueve.","post":0.2},
+ {"id":"p1b","t":"Tu papá es pintor.","post":0.3},
+ {"id":"p1c","t":"Y cuando tienes seis años… lo pierdes.","post":0.6},
+ {"id":"p2a","t":"Creces, y te metes a boxear.","post":0.35},
+ {"id":"p2b","t":"Estudias ingeniería. Y nunca la ejerces.","post":0.45},
+ {"id":"p3a","t":"Porque lo tuyo es escribir.","post":0.3},
+ {"id":"p3b","t":"Escribes tan bien, que un director te llama: pequeño Shakespeare.","voz":"Escribes tan bien, que un director te llama: pequeño Shéikspir.","post":0.5},
+ {"id":"p4","t":"A los cuarenta y dos años, te vistes de niño… y todo un continente te cree.","post":0.5},
+ {"id":"p5","t":"También inventas un héroe. Torpe, débil y miedoso. Pero aun con miedo, siempre va.","post":0.5},
+ {"id":"p6","t":"Y tu escondite más famoso… es un barril.","post":0.8},
+ {"id":"q","t":"¿Ya sabes quién eres?","post":3.3},
+ {"id":"rev","t":"Eres Roberto Gómez Bolaños. Eres… Chespirito.","post":0.9},
+ {"id":"f1","t":"Miles de personas te despidieron en un estadio.","post":0.4},
+ {"id":"f2","t":"Pero en alguna casa, ahora mismo, alguien prende la tele…","post":0.35},
+ {"id":"f3","t":"y se ríe contigo. Sin querer queriendo.","post":0.8},
+ {"id":"cta","t":"¿En qué pista lo supiste?","post":2.3}
+]
