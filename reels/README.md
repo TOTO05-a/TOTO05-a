@@ -37,3 +37,14 @@ Para la parte 2 se compila con `npm run oxigeno` y se agrega `EPI=../oxigeno` an
 
 ## Casting de voces
 `casting/` hace un video con cada voz numerada para elegir: `guion.json` dice qué personaje habla, con qué muestra (`ref`) y qué frase; las muestras inventadas están en `casting/voces/` y las que ya usan los episodios en `gravedad/voces/`. Se arma igual que un episodio, con las dos carpetas de voces juntas, y se dibuja con `FPS=15 EPI=../casting ./render.sh ...`. Para usar una voz elegida, copiar su `.wav` y su `.txt` sobre los del personaje en `gravedad/voces/`.
+
+### Segunda ronda
+Las 23 voces de la primera ronda (Qwen3-TTS) quedaron descartadas. `casting/ronda2/` tiene ocho de otros programas, todas con la misma frase y sin video:
+
+| Voz | Programa | Voz del programa |
+|---|---|---|
+| 1, 2, 3, 7 | ZONOS3-Mini (Apache 2.0) | Rodrigo, Lorenzo, Thiago, Ximena (semilla 1) |
+| 4, 5 | ZONOS3-Mini (Apache 2.0) | inventadas por el modelo (semillas 3 y 7) |
+| 6, 8 | Supertonic 3 (OpenRAIL-M) | M5, F3 |
+
+`casting/zonos.py carpeta "texto" Rodrigo:1 -:3` vuelve a hacerlas (`RITMO=14` habla más rápido). La licencia de Supertonic pide avisar que el audio está hecho con IA.
